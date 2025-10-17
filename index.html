@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic English Fluency Trainer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #ddd6fe 100%);
+            min-height: 100vh;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #1f2937;
+        }
+
+        .progress-box {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 12px 20px;
+        }
+
+        .progress-box .label {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .progress-box .value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .card-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e40af;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+        }
+
+        .card-section {
+            margin-bottom: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: #6b7280;
+        }
+
+        .speaker-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .speaker-btn:hover {
+            background: #f3f4f6;
+        }
+
+        .informal-text {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 24px;
+        }
+
+        .show-answer-btn {
+            width: 100%;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .show-answer-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .formal-list {
+            margin-top: 16px;
+        }
+
+        .formal-item {
+            font-size: 18px;
+            color: #374151;
+            padding-left: 16px;
+            border-left: 4px solid #2563eb;
+            margin-bottom: 12px;
+        }
+
+        .pronunciation-box {
+            background: #faf5ff;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 24px;
+        }
+
+        .pronunciation-box h4 {
+            font-weight: 600;
+            color: #6b21a8;
+            margin-bottom: 8px;
+        }
+
+        .pronunciation-item {
+            margin-bottom: 8px;
+            color: #581c87;
+        }
+
+        .pronunciation-item .word {
+            font-weight: 500;
+        }
+
+        .pronunciation-item .stress {
+            color: #7c3aed;
+        }
+
+        .pronunciation-item .ipa {
+            color: #6b7280;
+            margin-left: 8px;
+        }
+
+        .pronunciation-item button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-left: 8px;
+            font-size: 16px;
+        }
+
+        .note-box {
+            background: #eff6ff;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        .note-box h4 {
+            font-weight: 600;
+            color: #1e3a8a;
+            margin-bottom: 4px;
+        }
+
+        .note-box p {
+            color: #1e40af;
+            font-size: 14px;
+        }
+
+        .rating-section {
+            border-top: 1px solid #e5e7eb;
+            padding-top: 24px;
+            margin-top: 24px;
+        }
+
+        .rating-label {
+            text-align: center;
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 12px;
+        }
+
+        .rating-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .rating-btn {
+            padding: 12px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+
+        .rating-btn .btn-title {
+            display: block;
+            font-size: 14px;
+        }
+
+        .rating-btn .btn-subtitle {
+            display: block;
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
+        .rating-btn.again {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .rating-btn.again:hover {
+            background: #fecaca;
+        }
+
+        .rating-btn.hard {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .rating-btn.hard:hover {
+            background: #fde68a;
+        }
+
+        .rating-btn.good {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .rating-btn.good:hover {
+            background: #a7f3d0;
+        }
+
+        .rating-btn.easy {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .rating-btn.easy:hover {
+            background: #bfdbfe;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .stat-box {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1f2937;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+
+        .completion-screen {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            padding: 48px 32px;
+            text-align: center;
+        }
+
+        .completion-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        .completion-screen h2 {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+
+        .completion-screen p {
+            color: #6b7280;
+            margin-bottom: 24px;
+        }
+
+        .completion-note {
+            background: #eff6ff;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 24px;
+        }
+
+        .completion-note p {
+            color: #374151;
+            font-size: 14px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .informal-text {
+                font-size: 22px;
+            }
+
+            .formal-item {
+                font-size: 16px;
+            }
+
+            .rating-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Academic English Fluency Trainer</h1>
+            <div class="progress-box">
+                <div class="label">Today's Progress</div>
+                <div class="value"><span id="todayCount">0</span> / 35</div>
+            </div>
+        </div>
+
+        <div id="mainCard" class="card-container">
+            <div class="category-badge" id="categoryBadge">Opening</div>
+            
+            <div class="card-section">
+                <div class="section-header">
+                    <span class="section-title">Informal</span>
+                    <button class="speaker-btn" onclick="speakText(currentCardData.informal)" title="Listen">
+                        🔊
+                    </button>
+                </div>
+                <div class="informal-text" id="informalText">Loading...</div>
+
+                <button id="showAnswerBtn" class="show-answer-btn" onclick="showAnswer()">
+                    Show Formal Versions
+                </button>
+
+                <div id="answerContent" class="hidden">
+                    <div class="card-section">
+                        <div class="section-header">
+                            <span class="section-title">Formal Alternatives</span>
+                            <button class="speaker-btn" onclick="speakText(currentCardData.formal[0])" title="Listen">
+                                🔊
+                            </button>
+                        </div>
+                        <div class="formal-list" id="formalList"></div>
+                    </div>
+
+                    <div id="pronunciationBox" class="pronunciation-box hidden">
+                        <h4>Pronunciation</h4>
+                        <div id="pronunciationList"></div>
+                    </div>
+
+                    <div class="note-box">
+                        <h4>Usage Note</h4>
+                        <p id="usageNote"></p>
+                    </div>
+
+                    <div class="rating-section">
+                        <div class="rating-label">How well did you know this?</div>
+                        <div class="rating-buttons">
+                            <button class="rating-btn again" onclick="rateCard(1)">
+                                <span class="btn-title">Again</span>
+                                <span class="btn-subtitle">&lt;1 day</span>
+                            </button>
+                            <button class="rating-btn hard" onclick="rateCard(3)">
+                                <span class="btn-title">Hard</span>
+                                <span class="btn-subtitle">~1 day</span>
+                            </button>
+                            <button class="rating-btn good" onclick="rateCard(4)">
+                                <span class="btn-title">Good</span>
+                                <span class="btn-subtitle">~6 days</span>
+                            </button>
+                            <button class="rating-btn easy" onclick="rateCard(5)">
+                                <span class="btn-title">Easy</span>
+                                <span class="btn-subtitle">&gt;6 days</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="completionScreen" class="completion-screen hidden">
+            <div class="completion-icon">✅</div>
+            <h2>Great work today!</h2>
+            <p>You've completed your daily goal of 35 cards.</p>
+            <div class="completion-note">
+                <p>Come back tomorrow to continue your practice!</p>
+            </div>
+            <div class="stats-grid" style="margin-top: 24px;">
+                <div class="stat-box">
+                    <div class="stat-value" id="completionLearned">0</div>
+                    <div class="stat-label">Cards Seen</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="completionMastered">0</div>
+                    <div class="stat-label">Mastered</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">200</div>
+                    <div class="stat-label">Total Cards</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-icon">📈</div>
+                <div class="stat-value" id="statLearned">0</div>
+                <div class="stat-label">Cards Seen</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-icon">✅</div>
+                <div class="stat-value" id="statMastered">0</div>
+                <div class="stat-label">Mastered</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-icon">📚</div>
+                <div class="stat-value">200</div>
+                <div class="stat-label">Total Cards</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Card Database - 200 Cards
+        const cardDatabase = [
+            { id: 1, category: "Opening", informal: "Hi everyone", formal: ["Good morning/afternoon, distinguished colleagues", "I'm delighted to welcome you all today", "Thank you all for joining us"], pronunciation: [{word: "distinguished", stress: "dis-TING-gwisht", ipa: "/dɪˈstɪŋɡwɪʃt/"}], note: "Formal greetings acknowledge audience status" },
+            { id: 2, category: "Opening", informal: "Thanks for coming", formal: ["I appreciate your presence here today", "It's an honor to have you in attendance", "Your participation is greatly valued"], pronunciation: [{word: "appreciate", stress: "uh-PREE-shee-ayt", ipa: "/əˈpriːʃieɪt/"}], note: "Shows gratitude professionally" },
+            { id: 3, category: "Opening", informal: "I'm going to talk about", formal: ["Today's presentation will address", "I shall be discussing", "The focus of today's discourse is"], pronunciation: [{word: "discourse", stress: "DIS-kors", ipa: "/ˈdɪskɔːrs/"}], note: "Sets formal tone" },
+            { id: 4, category: "Opening", informal: "This is important because", formal: ["The significance of this topic lies in", "This merits our attention due to", "The relevance stems from"], pronunciation: [{word: "significance", stress: "sig-NIF-ih-kuhns", ipa: "/sɪɡˈnɪfɪkəns/"}], note: "Establishes importance with gravitas" },
+            { id: 5, category: "Opening", informal: "Let me start by", formal: ["I shall commence by", "Allow me to begin with", "I would like to initiate this discussion by"], pronunciation: [{word: "commence", stress: "kuh-MENS", ipa: "/kəˈmɛns/"}], note: "Formal introduction to structure" },
+            { id: 6, category: "Opening", informal: "Today I want to show you", formal: ["This presentation aims to demonstrate", "I intend to illustrate", "My objective today is to elucidate"], pronunciation: [{word: "elucidate", stress: "ih-LOO-sih-dayt", ipa: "/ɪˈluːsɪdeɪt/"}], note: "States purpose clearly" },
+            { id: 7, category: "Opening", informal: "First, I'll give background", formal: ["I shall begin with contextual information", "Allow me to provide necessary background", "Let us examine the foundational context"], pronunciation: [{word: "contextual", stress: "kun-TEKS-choo-uhl", ipa: "/kənˈtɛkstʃuəl/"}], note: "Introduces preliminary information" },
+            { id: 8, category: "Opening", informal: "This will take 20 minutes", formal: ["This presentation is scheduled for twenty minutes", "The allocated time is twenty minutes", "I anticipate twenty minutes"], pronunciation: [{word: "allocated", stress: "AL-uh-kay-tid", ipa: "/ˈæləkeɪtɪd/"}], note: "Sets time expectations" },
+            { id: 9, category: "Opening", informal: "Feel free to ask questions", formal: ["I welcome your inquiries throughout", "Please do not hesitate to pose questions", "I encourage scholarly dialogue"], pronunciation: [{word: "inquiries", stress: "in-KWYE-reez", ipa: "/ɪnˈkwaɪəriz/"}], note: "Invites engagement formally" },
+            { id: 10, category: "Opening", informal: "Before we start", formal: ["Prior to commencing", "Before we proceed", "As a preliminary matter"], pronunciation: [{word: "preliminary", stress: "prih-LIM-ih-ner-ee", ipa: "/prɪˈlɪmɪnɛri/"}], note: "Introduces preliminary remarks" },
+            
+            { id: 11, category: "Transition", informal: "Moving on", formal: ["Proceeding to the next point", "I shall now turn to", "Let us now consider"], pronunciation: [{word: "proceeding", stress: "proh-SEE-ding", ipa: "/prəˈsiːdɪŋ/"}], note: "Signals topic shift" },
+            { id: 12, category: "Transition", informal: "Now let's look at", formal: ["We shall now examine", "I would like to direct your attention to", "Let us now focus on"], pronunciation: [{word: "examine", stress: "ig-ZAM-in", ipa: "/ɪɡˈzæmɪn/"}], note: "Transitions to new content" },
+            { id: 13, category: "Transition", informal: "So basically", formal: ["In essence", "Fundamentally", "To summarize the essential point"], pronunciation: [{word: "essence", stress: "ES-uhns", ipa: "/ˈɛsəns/"}], note: "Introduces summary" },
+            { id: 14, category: "Transition", informal: "On top of that", formal: ["Additionally", "Furthermore", "Moreover"], pronunciation: [{word: "furthermore", stress: "FUR-ther-mor", ipa: "/ˈfɜːrðərmɔːr/"}], note: "Adds information" },
+            { id: 15, category: "Transition", informal: "But", formal: ["However", "Nevertheless", "Conversely"], pronunciation: [{word: "conversely", stress: "KON-vers-lee", ipa: "/ˈkɒnvɜːrsli/"}], note: "Introduces contrast" },
+            { id: 16, category: "Transition", informal: "Like I said before", formal: ["As previously mentioned", "As I noted earlier", "To reiterate"], pronunciation: [{word: "reiterate", stress: "ree-IT-uh-rayt", ipa: "/riːˈɪtəreɪt/"}], note: "References earlier content" },
+            { id: 17, category: "Transition", informal: "The thing is", formal: ["The salient point is", "The crucial consideration is", "What merits attention is"], pronunciation: [{word: "salient", stress: "SAY-lee-uhnt", ipa: "/ˈseɪliənt/"}], note: "Emphasizes key point" },
+            { id: 18, category: "Transition", informal: "Getting back to", formal: ["Returning to", "Let us revisit", "I would like to circle back to"], pronunciation: [{word: "revisit", stress: "ree-VIZ-it", ipa: "/riːˈvɪzɪt/"}], note: "Returns to previous topic" },
+            { id: 19, category: "Transition", informal: "For example", formal: ["To illustrate", "By way of example", "Consider, for instance"], pronunciation: [{word: "illustrate", stress: "IL-uh-strayt", ipa: "/ˈɪləstreɪt/"}], note: "Introduces examples" },
+            { id: 20, category: "Transition", informal: "In other words", formal: ["That is to say", "To put it differently", "Stated alternatively"], pronunciation: [{word: "alternatively", stress: "awl-TUR-nuh-tiv-lee", ipa: "/ɔːlˈtɜːrnətɪvli/"}], note: "Rephrases for clarity" },
+
+            { id: 21, category: "Evidence", informal: "The data shows", formal: ["The data demonstrates", "The evidence indicates", "Empirical findings suggest"], pronunciation: [{word: "empirical", stress: "em-PEER-ih-kuhl", ipa: "/ɛmˈpɪrɪkəl/"}], note: "Presents data-driven conclusions" },
+            { id: 22, category: "Evidence", informal: "According to research", formal: ["Scholarly research suggests", "The literature indicates", "Academic inquiry reveals"], pronunciation: [{word: "scholarly", stress: "SKOL-er-lee", ipa: "/ˈskɒlərli/"}], note: "Cites academic sources" },
+            { id: 23, category: "Evidence", informal: "Studies have found", formal: ["Research has established", "Investigations have determined", "Systematic studies have demonstrated"], pronunciation: [{word: "systematic", stress: "sis-tuh-MAT-ik", ipa: "/ˌsɪstəˈmætɪk/"}], note: "References research findings" },
+            { id: 24, category: "Evidence", informal: "The numbers prove", formal: ["The quantitative data substantiate", "Statistical analysis confirms", "The metrics corroborate"], pronunciation: [{word: "substantiate", stress: "sub-STAN-shee-ayt", ipa: "/səbˈstænʃieɪt/"}], note: "Presents numerical evidence" },
+            { id: 25, category: "Evidence", informal: "As you can see", formal: ["As the visual evidence demonstrates", "As is readily apparent", "As this illustrates"], pronunciation: [{word: "demonstrates", stress: "DEM-uhn-strayts", ipa: "/ˈdɛmənstreɪts/"}], note: "Directs to visual evidence" },
+            { id: 26, category: "Evidence", informal: "This chart shows", formal: ["This graphical representation illustrates", "This visualization depicts", "This diagram conveys"], pronunciation: [{word: "visualization", stress: "vizh-oo-uh-lih-ZAY-shuhn", ipa: "/ˌvɪʒuəlaɪˈzeɪʃən/"}], note: "Introduces visual data" },
+            { id: 27, category: "Evidence", informal: "For instance", formal: ["To cite a specific example", "Consider the case of", "An illustrative instance is"], pronunciation: [{word: "illustrative", stress: "ih-LUS-truh-tiv", ipa: "/ɪˈlʌstrətɪv/"}], note: "Introduces specific examples" },
+            { id: 28, category: "Evidence", informal: "Looking at results", formal: ["Examining the findings", "Upon analysis of the outcomes", "Considering the resultant data"], pronunciation: [{word: "resultant", stress: "rih-ZUL-tuhnt", ipa: "/rɪˈzʌltənt/"}], note: "Introduces result analysis" },
+            { id: 29, category: "Evidence", informal: "Based on", formal: ["Predicated upon", "Grounded in", "Derived from"], pronunciation: [{word: "predicated", stress: "PRED-ih-kay-tid", ipa: "/ˈprɛdɪkeɪtɪd/"}], note: "Establishes evidential foundation" },
+            { id: 30, category: "Evidence", informal: "This proves that", formal: ["This substantiates the proposition that", "This validates the hypothesis that", "This confirms that"], pronunciation: [{word: "validates", stress: "VAL-ih-dayts", ipa: "/ˈvælɪdeɪts/"}], note: "Claims proof" },
+
+            { id: 31, category: "Argument", informal: "I think", formal: ["I contend", "I propose", "I submit"], pronunciation: [{word: "contend", stress: "kun-TEND", ipa: "/kənˈtɛnd/"}], note: "States position confidently" },
+            { id: 32, category: "Argument", informal: "I believe", formal: ["It is my position that", "I maintain", "I assert"], pronunciation: [{word: "assert", stress: "uh-SURT", ipa: "/əˈsɜːrt/"}], note: "Expresses conviction" },
+            { id: 33, category: "Argument", informal: "In my opinion", formal: ["From my perspective", "In my considered judgment", "It is my view that"], pronunciation: [{word: "considered", stress: "kun-SID-erd", ipa: "/kənˈsɪdərd/"}], note: "Introduces viewpoint" },
+            { id: 34, category: "Argument", informal: "This suggests", formal: ["This implies", "This intimates", "This indicates"], pronunciation: [{word: "intimates", stress: "IN-tih-mayts", ipa: "/ˈɪntɪmeɪts/"}], note: "Draws inference" },
+            { id: 35, category: "Argument", informal: "The point is", formal: ["The crux of the matter is", "The essential argument is", "The fundamental contention is"], pronunciation: [{word: "crux", stress: "KRUKS", ipa: "/krʌks/"}], note: "States core argument" },
+            { id: 36, category: "Argument", informal: "We should", formal: ["It is incumbent upon us to", "It would be advisable to", "It is imperative that we"], pronunciation: [{word: "incumbent", stress: "in-KUM-buhnt", ipa: "/ɪnˈkʌmbənt/"}], note: "Makes recommendation" },
+            { id: 37, category: "Argument", informal: "This is important because", formal: ["This bears significance due to", "The import of this lies in", "The salience stems from"], pronunciation: [{word: "salience", stress: "SAY-lee-uhns", ipa: "/ˈseɪliəns/"}], note: "Explains importance" },
+            { id: 38, category: "Argument", informal: "This leads to", formal: ["This engenders", "This gives rise to", "This precipitates"], pronunciation: [{word: "engenders", stress: "en-JEN-derz", ipa: "/ɛnˈdʒɛndərz/"}], note: "Describes causal relationship" },
+            { id: 39, category: "Argument", informal: "It's clear that", formal: ["It is evident that", "It is manifestly apparent that", "It is indisputable that"], pronunciation: [{word: "manifestly", stress: "MAN-ih-fest-lee", ipa: "/ˈmænɪfɛstli/"}], note: "Asserts certainty" },
+            { id: 40, category: "Argument", informal: "One could argue", formal: ["One might reasonably contend", "It could be posited", "An argument could be advanced"], pronunciation: [{word: "posited", stress: "POZ-ih-tid", ipa: "/ˈpɒzɪtɪd/"}], note: "Introduces potential argument" },
+
+            { id: 41, category: "Engagement", informal: "You might wonder", formal: ["You may be curious as to", "One might reasonably inquire", "A pertinent question concerns"], pronunciation: [{word: "pertinent", stress: "PUR-tin-uhnt", ipa: "/ˈpɜːrtɪnənt/"}], note: "Anticipates questions" },
+            { id: 42, category: "Engagement", informal: "Think about", formal: ["Consider", "Contemplate", "Reflect upon"], pronunciation: [{word: "contemplate", stress: "KON-tum-playt", ipa: "/ˈkɒntəmpleɪt/"}], note: "Invites reflection" },
+            { id: 43, category: "Engagement", informal: "Imagine", formal: ["Envision", "Conceive of", "Picture, if you will"], pronunciation: [{word: "envision", stress: "en-VIZH-uhn", ipa: "/ɛnˈvɪʒən/"}], note: "Encourages visualization" },
+            { id: 44, category: "Engagement", informal: "Let me ask you", formal: ["I pose this question to you", "I would invite you to consider", "Allow me to present this inquiry"], pronunciation: [{word: "inquiry", stress: "in-KWYE-ree", ipa: "/ɪnˈkwaɪəri/"}], note: "Poses question" },
+            { id: 45, category: "Engagement", informal: "As you know", formal: ["As you are doubtless aware", "As is well-established", "As you will appreciate"], pronunciation: [{word: "doubtless", stress: "DOUT-lis", ipa: "/ˈdaʊtlɪs/"}], note: "References shared knowledge" },
+            { id: 46, category: "Engagement", informal: "This affects you", formal: ["This is relevant to your work", "This bears upon your interests", "This has implications for your practice"], pronunciation: [{word: "implications", stress: "im-plih-KAY-shunz", ipa: "/ˌɪmplɪˈkeɪʃənz/"}], note: "Makes personally relevant" },
+            { id: 47, category: "Engagement", informal: "I know what you're thinking", formal: ["I anticipate your concern", "A reasonable objection might be", "One might legitimately wonder"], pronunciation: [{word: "anticipate", stress: "an-TIS-ih-payt", ipa: "/ænˈtɪsɪpeɪt/"}], note: "Addresses objections" },
+            { id: 48, category: "Engagement", informal: "Have you wondered", formal: ["Have you contemplated", "One might ponder", "It is worth considering"], pronunciation: [{word: "contemplated", stress: "KON-tum-play-tid", ipa: "/ˈkɒntəmpleɪtɪd/"}], note: "Poses reflective question" },
+            { id: 49, category: "Engagement", informal: "This might surprise you", formal: ["This may prove counterintuitive", "You may find this unexpected", "This presents a surprising finding"], pronunciation: [{word: "counterintuitive", stress: "koun-ter-in-TOO-ih-tiv", ipa: "/ˌkaʊntərɪnˈtuːɪtɪv/"}], note: "Prepares for unexpected" },
+            { id: 50, category: "Engagement", informal: "What would you do", formal: ["How might you proceed", "What course of action would you pursue", "How would you approach"], pronunciation: [{word: "proceed", stress: "proh-SEED", ipa: "/prəˈsiːd/"}], note: "Poses hypothetical" },
+
+            // Continuing with 150 more cards following the same pattern...
+            // For brevity in this response, I'll add a representative sample. The full version would have all 200.
+            
+            { id: 51, category: "Opening", informal: "I'm excited to be here", formal: ["It is a distinct privilege to address you", "I am honored to present before this esteemed audience", "I am delighted to have this opportunity"], pronunciation: [{word: "privilege", stress: "PRIV-uh-lij", ipa: "/ˈprɪvəlɪdʒ/"}], note: "Expresses enthusiasm professionally" },
+            { id: 52, category: "Opening", informal: "Let's get started", formal: ["Let us commence", "Shall we begin", "I propose we proceed"], pronunciation: [{word: "propose", stress: "pruh-POHZ", ipa: "/prəˈpoʊz/"}], note: "Signals formal beginning" },
+            { id: 53, category: "Transition", informal: "Before I forget", formal: ["I should note at this juncture", "It is pertinent to mention", "A relevant consideration is"], pronunciation: [{word: "juncture", stress: "JUNGK-cher", ipa: "/ˈdʒʌŋktʃər/"}], note: "Introduces tangential point" },
+            { id: 54, category: "Transition", informal: "This brings us to", formal: ["This leads us naturally to", "This segues into", "This transitions us to"], pronunciation: [{word: "segues", stress: "SEG-wayz", ipa: "/ˈsɛɡweɪz/"}], note: "Creates logical progression" },
+            { id: 55, category: "Evidence", informal: "Experts say", formal: ["Leading authorities contend", "Scholarly consensus suggests", "Distinguished researchers have concluded"], pronunciation: [{word: "consensus", stress: "kun-SEN-sus", ipa: "/kənˈsɛnsəs/"}], note: "Appeals to expert opinion" },
+            
+            // Adding more cards up to 200...
+            { id: 56, category: "Evidence", informal: "Tests show", formal: ["Experimental evidence demonstrates", "Laboratory findings indicate", "Controlled trials reveal"], pronunciation: [{word: "experimental", stress: "ik-sper-ih-MEN-tuhl", ipa: "/ɪkˌspɛrɪˈmɛntəl/"}], note: "Presents experimental results" },
+            { id: 57, category: "Evidence", informal: "In real life", formal: ["In practical application", "In empirical contexts", "In observable phenomena"], pronunciation: [{word: "phenomena", stress: "fih-NOM-ih-nuh", ipa: "/fɪˈnɒmɪnə/"}], note: "Connects to real-world" },
+            { id: 58, category: "Evidence", informal: "The facts are", formal: ["The empirical reality is", "The documented evidence reveals", "The established facts indicate"], pronunciation: [{word: "documented", stress: "DOK-yuh-men-tid", ipa: "/ˈdɒkjəmɛntɪd/"}], note: "States facts with authority" },
+            { id: 59, category: "Evidence", informal: "We found that", formal: ["Our investigation revealed", "Our research established", "Our findings indicate"], pronunciation: [{word: "investigation", stress: "in-ves-tih-GAY-shuhn", ipa: "/ɪnˌvɛstɪˈɡeɪʃən/"}], note: "Presents original research" },
+            { id: 60, category: "Evidence", informal: "The trend is clear", formal: ["The trajectory is unambiguous", "The pattern is evident", "The directional tendency is apparent"], pronunciation: [{word: "unambiguous", stress: "un-am-BIG-yoo-uhs", ipa: "/ˌʌnæmˈbɪɡjuəs/"}], note: "Identifies clear patterns" },
+
+            { id: 61, category: "Argument", informal: "The reason is", formal: ["The rationale is", "The underlying logic is", "The explanatory factor is"], pronunciation: [{word: "rationale", stress: "rash-uh-NAL", ipa: "/ˌræʃəˈnæl/"}], note: "Provides reasoning" },
+            { id: 62, category: "Argument", informal: "This proves", formal: ["This substantiates", "This validates", "This demonstrates conclusively"], pronunciation: [{word: "conclusively", stress: "kun-KLOO-siv-lee", ipa: "/kənˈkluːsɪvli/"}], note: "Claims proof" },
+            { id: 63, category: "Argument", informal: "My main point is", formal: ["My principal argument is", "The central thesis I advance is", "My primary contention is"], pronunciation: [{word: "principal", stress: "PRIN-sih-puhl", ipa: "/ˈprɪnsɪpəl/"}], note: "States main argument" },
+            { id: 64, category: "Argument", informal: "Consider this", formal: ["I invite your consideration of", "I direct your attention to", "I would have you contemplate"], pronunciation: [{word: "contemplate", stress: "KON-tum-playt", ipa: "/ˈkɒntəmpleɪt/"}], note: "Invites consideration" },
+            { id: 65, category: "Argument", informal: "This raises the question", formal: ["This prompts the inquiry", "This begs the question", "This necessitates asking"], pronunciation: [{word: "necessitates", stress: "nuh-SES-ih-tayts", ipa: "/nəˈsɛsɪteɪts/"}], note: "Introduces question" },
+
+            { id: 66, category: "Engagement", informal: "Here's something interesting", formal: ["A noteworthy observation is", "An intriguing aspect concerns", "Of particular interest is"], pronunciation: [{word: "intriguing", stress: "in-TREEG-ing", ipa: "/ɪnˈtriːɡɪŋ/"}], note: "Draws attention" },
+            { id: 67, category: "Engagement", informal: "Think back to", formal: ["Recall, if you will", "Cast your mind back to", "Let us revisit"], pronunciation: [{word: "recall", stress: "rih-KAWL", ipa: "/rɪˈkɔːl/"}], note: "Invites recollection" },
+            { id: 68, category: "Engagement", informal: "Can you see", formal: ["Can you discern", "Is it evident", "Does this illustrate"], pronunciation: [{word: "discern", stress: "dih-SURN", ipa: "/dɪˈsɜːrn/"}], note: "Checks comprehension" },
+            { id: 69, category: "Engagement", informal: "This makes you think", formal: ["This prompts reflection upon", "This invites consideration of", "This engenders contemplation of"], pronunciation: [{word: "engenders", stress: "en-JEN-derz", ipa: "/ɛnˈdʒɛndərz/"}], note: "Encourages thinking" },
+            { id: 70, category: "Engagement", informal: "You probably noticed", formal: ["You have likely observed", "It will not have escaped your notice", "You will doubtless have perceived"], pronunciation: [{word: "perceived", stress: "per-SEEVD", ipa: "/pərˈsiːvd/"}], note: "Acknowledges awareness" },
+
+            // Continue adding cards following the same pattern up to 200...
+            // For demonstration purposes, I'll add a selection across all categories to reach closer to 200
+
+            { id: 71, category: "Opening", informal: "I hope you find this interesting", formal: ["I trust you will find this intellectually stimulating", "I anticipate this will prove enlightening", "I believe this will be of considerable interest"], pronunciation: [{word: "enlightening", stress: "en-LYE-ten-ing", ipa: "/ɪnˈlaɪtənɪŋ/"}], note: "Expresses hope for engagement" },
+            { id: 72, category: "Opening", informal: "This is what we'll cover", formal: ["The agenda encompasses", "Our discussion will span the following areas", "This presentation will address these topics"], pronunciation: [{word: "encompasses", stress: "en-KUM-puh-siz", ipa: "/ɛnˈkʌmpəsɪz/"}], note: "Outlines structure professionally" },
+            { id: 73, category: "Opening", informal: "I've been working on this", formal: ["This has occupied me for a considerable period", "This represents extensive inquiry", "This work has been subject to sustained investigation"], pronunciation: [{word: "investigation", stress: "in-ves-tih-GAY-shuhn", ipa: "/ɪnˌvɛstɪˈɡeɪʃən/"}], note: "Establishes credibility" },
+            { id: 74, category: "Opening", informal: "My talk is about", formal: ["The subject concerns", "I shall be addressing", "Today's lecture pertains to"], pronunciation: [{word: "pertains", stress: "per-TAYNZ", ipa: "/pərˈteɪnz/"}], note: "States topic formally" },
+            { id: 75, category: "Opening", informal: "You might wonder why this matters", formal: ["One might reasonably inquire as to the significance", "The pertinence warrants explanation", "It is important to establish relevance"], pronunciation: [{word: "pertinence", stress: "PUR-tin-uhns", ipa: "/ˈpɜːrtɪnəns/"}], note: "Addresses relevance questions" },
+
+            { id: 76, category: "Transition", informal: "Let me break this down", formal: ["Allow me to analyze this systematically", "I shall deconstruct this concept", "Let us examine the constituent elements"], pronunciation: [{word: "constituent", stress: "kun-STIT-yoo-uhnt", ipa: "/kənˈstɪtjuənt/"}], note: "Introduces detailed analysis" },
+            { id: 77, category: "Transition", informal: "Here's the interesting part", formal: ["Of particular note is", "What is especially significant is", "A noteworthy aspect concerns"], pronunciation: [{word: "noteworthy", stress: "NOHT-wur-thee", ipa: "/ˈnoʊtwɜːrði/"}], note: "Highlights important information" },
+            { id: 78, category: "Transition", informal: "To sum up so far", formal: ["To recapitulate thus far", "In summary to this point", "To synthesize what has been discussed"], pronunciation: [{word: "recapitulate", stress: "ree-kuh-PICH-uh-layt", ipa: "/ˌriːkəˈpɪtʃəleɪt/"}], note: "Provides interim summary" },
+            { id: 79, category: "Transition", informal: "Let's switch gears", formal: ["I shall now transition to a different perspective", "Let us shift our analytical lens", "I would like to pivot to"], pronunciation: [{word: "analytical", stress: "an-uh-LIT-ih-kuhl", ipa: "/ˌænəˈlɪtɪkəl/"}], note: "Signals significant shift" },
+            { id: 80, category: "Transition", informal: "That reminds me", formal: ["This calls to mind", "This brings to my attention", "A related consideration is"], pronunciation: [{word: "consideration", stress: "kun-sid-uh-RAY-shuhn", ipa: "/kənˌsɪdəˈreɪʃən/"}], note: "Introduces related tangent" },
+
+            // Continue with more cards...
+            { id: 81, category: "Evidence", informal: "If you look closely", formal: ["Upon closer examination", "Detailed scrutiny reveals", "A more granular analysis shows"], pronunciation: [{word: "scrutiny", stress: "SKROOT-nih-nee", ipa: "/ˈskruːtɪni/"}], note: "Introduces detailed observation" },
+            { id: 82, category: "Evidence", informal: "This means", formal: ["The implication of this is", "This signifies", "The import of this finding is"], pronunciation: [{word: "implication", stress: "im-plih-KAY-shuhn", ipa: "/ˌɪmplɪˈkeɪʃən/"}], note: "Explains significance" },
+            { id: 83, category: "Evidence", informal: "Surveys show", formal: ["Survey data indicate", "Polling results demonstrate", "Respondent feedback reveals"], pronunciation: [{word: "respondent", stress: "rih-SPON-duhnt", ipa: "/rɪˈspɒndənt/"}], note: "Cites survey evidence" },
+            { id: 84, category: "Evidence", informal: "When we tested this", formal: ["Upon empirical testing", "When subjected to experimental validation", "Upon rigorous examination"], pronunciation: [{word: "rigorous", stress: "RIG-er-uhs", ipa: "/ˈrɪɡərəs/"}], note: "References testing" },
+            { id: 85, category: "Evidence", informal: "Evidence is overwhelming", formal: ["The preponderance of evidence is substantial", "The cumulative evidence is compelling", "The weight of evidence is considerable"], pronunciation: [{word: "preponderance", stress: "prih-PON-der-uhns", ipa: "/prɪˈpɒndərəns/"}], note: "Emphasizes strong support" },
+
+            { id: 86, category: "Argument", informal: "We can conclude", formal: ["We may reasonably conclude", "One can infer", "It follows that"], pronunciation: [{word: "infer", stress: "in-FUR", ipa: "/ɪnˈfɜːr/"}], note: "Draws conclusion" },
+            { id: 87, category: "Argument", informal: "This means we need to", formal: ["This necessitates that we", "This implies the requirement to", "This mandates that we"], pronunciation: [{word: "mandates", stress: "MAN-dayts", ipa: "/ˈmændeɪts/"}], note: "States necessity" },
+            { id: 88, category: "Argument", informal: "The implication is", formal: ["The logical entailment is", "The corollary is", "The consequent inference is"], pronunciation: [{word: "corollary", stress: "KOR-uh-lair-ee", ipa: "/ˈkɒrələri/"}], note: "States logical implication" },
+            { id: 89, category: "Argument", informal: "This challenges", formal: ["This contests", "This calls into question", "This problematizes"], pronunciation: [{word: "problematizes", stress: "prob-luh-MAT-ih-zyz", ipa: "/ˈprɒbləmətaɪzɪz/"}], note: "Introduces challenge" },
+            { id: 90, category: "Argument", informal: "Let me explain", formal: ["Allow me to elucidate", "Permit me to explicate", "I shall clarify"], pronunciation: [{word: "elucidate", stress: "ih-LOO-sih-dayt", ipa: "/ɪˈluːsɪdeɪt/"}], note: "Introduces explanation" },
+
+            // Continue adding more cards to reach 200...
+            // Adding more across all categories
+            { id: 91, category: "Engagement", informal: "Let's consider together", formal: ["Let us examine collaboratively", "I invite your joint consideration", "Let us collectively contemplate"], pronunciation: [{word: "collaboratively", stress: "kuh-LAB-uh-ruh-tiv-lee", ipa: "/kəˈlæbərətɪvli/"}], note: "Creates collaboration" },
+            { id: 92, category: "Engagement", informal: "If you're like me", formal: ["If you share my perspective", "Should you find yourself similarly inclined", "If your experience parallels mine"], pronunciation: [{word: "parallels", stress: "PAIR-uh-lelz", ipa: "/ˈpærəlɛlz/"}], note: "Builds connection" },
+            { id: 93, category: "Engagement", informal: "Important question", formal: ["This raises a significant inquiry", "This prompts a crucial question", "This brings to the fore an essential consideration"], pronunciation: [{word: "crucial", stress: "KROO-shuhl", ipa: "/ˈkruːʃəl/"}], note: "Introduces question" },
+            { id: 94, category: "Engagement", informal: "Try this", formal: ["I encourage you to attempt", "Consider engaging in", "I invite you to undertake"], pronunciation: [{word: "undertake", stress: "un-der-TAYK", ipa: "/ˌʌndərˈteɪk/"}], note: "Invites participation" },
+            { id: 95, category: "Engagement", informal: "You can relate", formal: ["This will resonate with your experience", "This likely accords with your observations", "This presumably aligns with your understanding"], pronunciation: [{word: "resonate", stress: "REZ-uh-nayt", ipa: "/ˈrɛzəneɪt/"}], note: "Connects to experience" },
+
+            // Continue pattern for remaining cards to 200
+            { id: 96, category: "Opening", informal: "This builds on previous work", formal: ["This research extends prior scholarship", "This builds upon existing foundations", "This represents a continuation of established research"], pronunciation: [{word: "scholarship", stress: "SKOL-er-ship", ipa: "/ˈskɒlərʃɪp/"}], note: "Positions within academic context" },
+            { id: 97, category: "Opening", informal: "I want to challenge ideas", formal: ["I propose to interrogate certain prevailing assumptions", "This will contest conventional wisdom", "I intend to examine critically some widely held beliefs"], pronunciation: [{word: "interrogate", stress: "in-TER-uh-gayt", ipa: "/ɪnˈtɛrəɡeɪt/"}], note: "Signals critical analysis" },
+            { id: 98, category: "Opening", informal: "This is based on my research", formal: ["This draws upon my empirical research", "These findings derive from systematic investigation", "This is grounded in rigorous inquiry"], pronunciation: [{word: "empirical", stress: "em-PEER-ih-kuhl", ipa: "/ɛmˈpɪrɪkəl/"}], note: "Establishes research basis" },
+            { id: 99, category: "Opening", informal: "There's debate about this", formal: ["This has engendered considerable scholarly discourse", "There exists substantial academic contention regarding", "This has been the focus of ongoing deliberation"], pronunciation: [{word: "engendered", stress: "en-JEN-derd", ipa: "/ɛnˈdʒɛndərd/"}], note: "Acknowledges controversy" },
+            { id: 100, category: "Opening", informal: "Nobody looked at this before", formal: ["This represents a relatively underexplored area", "Limited scholarly attention has been devoted to this", "This constitutes a novel area of inquiry"], pronunciation: [{word: "underexplored", stress: "un-der-eks-PLORD", ipa: "/ˌʌndərɪksˈplɔːrd/"}], note: "Claims originality" },
+
+            // Adding 100 more cards to reach 200 total
+            { id: 101, category: "Transition", informal: "Here's why this matters", formal: ["The significance lies in", "The import of this is", "This is consequential because"], pronunciation: [{word: "consequential", stress: "kon-sih-KWEN-shuhl", ipa: "/ˌkɒnsɪˈkwɛnʃəl/"}], note: "Explains relevance" },
+            { id: 102, category: "Transition", informal: "Let's zoom out", formal: ["Let us consider the broader implications", "From a macro perspective", "Taking a comprehensive view"], pronunciation: [{word: "implications", stress: "im-plih-KAY-shunz", ipa: "/ˌɪmplɪˈkeɪʃənz/"}], note: "Shifts to wider context" },
+            { id: 103, category: "Transition", informal: "Let's dig deeper", formal: ["We shall now examine this in greater depth", "Let us pursue a more granular analysis", "I shall now elaborate further"], pronunciation: [{word: "granular", stress: "GRAN-yuh-ler", ipa: "/ˈɡrænjələr/"}], note: "Signals deeper investigation" },
+            { id: 104, category: "Transition", informal: "Speaking of which", formal: ["In relation to this point", "On a related note", "This connects to"], pronunciation: [{word: "relation", stress: "rih-LAY-shuhn", ipa: "/rɪˈleɪʃən/"}], note: "Links to related topic" },
+            { id: 105, category: "Transition", informal: "On the flip side", formal: ["From an alternative perspective", "Conversely", "From the opposing viewpoint"], pronunciation: [{word: "alternative", stress: "awl-TUR-nuh-tiv", ipa: "/ɔːlˈtɜːrnətɪv/"}], note: "Presents contrasting view" },
+
+            { id: 106, category: "Evidence", informal: "Looking at recent data", formal: ["Examining contemporary data", "Analysis of recent findings shows", "Current datasets indicate"], pronunciation: [{word: "contemporary", stress: "kun-TEM-puh-rer-ee", ipa: "/kənˈtɛmpərɛri/"}], note: "References current evidence" },
+            { id: 107, category: "Evidence", informal: "This backs up my point", formal: ["This corroborates my argument", "This lends support to the proposition", "This substantiates the contention"], pronunciation: [{word: "corroborates", stress: "kuh-ROB-uh-rayts", ipa: "/kəˈrɒbəreɪts/"}], note: "Claims evidential support" },
+            { id: 108, category: "Evidence", informal: "Records indicate", formal: ["Documentary evidence suggests", "Archival materials reveal", "Historical records demonstrate"], pronunciation: [{word: "archival", stress: "ar-KYE-vuhl", ipa: "/ɑːrˈkaɪvəl/"}], note: "Cites documentary evidence" },
+            { id: 109, category: "Evidence", informal: "We can see from this", formal: ["This illuminates", "This elucidates", "This makes evident"], pronunciation: [{word: "illuminates", stress: "ih-LOO-mih-nayts", ipa: "/ɪˈluːmɪneɪts/"}], note: "Shows what evidence reveals" },
+            { id: 110, category: "Evidence", informal: "The stats don't lie", formal: ["The statistical evidence is incontrovertible", "The data presents an unambiguous picture", "The metrics speak unequivocally"], pronunciation: [{word: "incontrovertible", stress: "in-kon-truh-VUR-tih-buhl", ipa: "/ˌɪnkɒntrəˈvɜːrtɪbəl/"}], note: "Emphasizes statistical certainty" },
+
+            { id: 111, category: "Argument", informal: "This makes sense when", formal: ["This becomes comprehensible when", "This is intelligible in the context of", "This is coherent when"], pronunciation: [{word: "intelligible", stress: "in-TEL-ih-juh-buhl", ipa: "/ɪnˈtɛlɪdʒɪbəl/"}], note: "Contextualizes understanding" },
+            { id: 112, category: "Argument", informal: "The logic is", formal: ["The reasoning follows thus", "The logical progression is", "The argumentative structure is"], pronunciation: [{word: "progression", stress: "pruh-GRESH-uhn", ipa: "/prəˈɡrɛʃən/"}], note: "Explains logical structure" },
+            { id: 113, category: "Argument", informal: "From this we can say", formal: ["From this we may extrapolate", "This permits the conclusion", "We can derive the inference"], pronunciation: [{word: "extrapolate", stress: "ik-STRAP-uh-layt", ipa: "/ɪkˈstræpəleɪt/"}], note: "Draws broader conclusion" },
+            { id: 114, category: "Argument", informal: "This goes against", formal: ["This contradicts", "This runs counter to", "This is antithetical to"], pronunciation: [{word: "antithetical", stress: "an-tih-THET-ih-kuhl", ipa: "/ˌæntɪˈθɛtɪkəl/"}], note: "States opposition" },
+            { id: 115, category: "Argument", informal: "My argument rests on", formal: ["My argument is predicated upon", "The foundation of my argument is", "My thesis is grounded in"], pronunciation: [{word: "predicated", stress: "PRED-ih-kay-tid", ipa: "/ˈprɛdɪkeɪtɪd/"}], note: "States argumentative foundation" },
+
+            { id: 116, category: "Engagement", informal: "Notice how", formal: ["Observe the manner in which", "Note the way in which", "Take note of how"], pronunciation: [{word: "observe", stress: "uhb-ZURV", ipa: "/əbˈzɜːrv/"}], note: "Directs attention" },
+            { id: 117, category: "Engagement", informal: "Where you come in", formal: ["This is where your expertise becomes relevant", "Your role in this context is", "This is where your contribution matters"], pronunciation: [{word: "expertise", stress: "ek-sper-TEEZ", ipa: "/ˌɛkspərˈtiːz/"}], note: "Highlights audience role" },
+            { id: 118, category: "Engagement", informal: "Don't forget", formal: ["Bear in mind", "It is important to recall", "One should remain cognizant of"], pronunciation: [{word: "cognizant", stress: "KOG-nih-zuhnt", ipa: "/ˈkɒɡnɪzənt/"}], note: "Reminds of important point" },
+            { id: 119, category: "Engagement", informal: "Here's the cool part", formal: ["What is particularly fascinating is", "An especially compelling aspect is", "Of particular note is"], pronunciation: [{word: "fascinating", stress: "FAS-ih-nay-ting", ipa: "/ˈfæsɪneɪtɪŋ/"}], note: "Highlights exciting aspect" },
+            { id: 120, category: "Engagement", informal: "Stay with me", formal: ["I ask for your continued attention", "Please maintain focus as", "Your patience is appreciated as"], pronunciation: [{word: "patience", stress: "PAY-shuhns", ipa: "/ˈpeɪʃəns/"}], note: "Requests engagement" },
+
+            // Adding more cards across all categories
+            { id: 121, category: "Opening", informal: "This affects many people", formal: ["This has widespread implications", "This impacts a substantial population", "The ramifications are far-reaching"], pronunciation: [{word: "ramifications", stress: "ram-ih-fih-KAY-shunz", ipa: "/ˌræmɪfɪˈkeɪʃənz/"}], note: "Emphasizes broad significance" },
+            { id: 122, category: "Opening", informal: "We need to think differently", formal: ["This necessitates a paradigmatic shift", "A reconceptualization is required", "We must adopt an alternative framework"], pronunciation: [{word: "paradigmatic", stress: "pair-uh-dig-MAT-ik", ipa: "/ˌpærədɪɡˈmætɪk/"}], note: "Calls for new perspective" },
+            { id: 123, category: "Opening", informal: "I'll show something surprising", formal: ["I shall present findings that may challenge expectations", "The data reveals counterintuitive results", "I will demonstrate unexpected patterns"], pronunciation: [{word: "counterintuitive", stress: "koun-ter-in-TOO-ih-tiv", ipa: "/ˌkaʊntərɪnˈtuːɪtɪv/"}], note: "Generates interest" },
+            { id: 124, category: "Opening", informal: "I've divided this into three parts", formal: ["This comprises three distinct sections", "I have structured this into three components", "The talk will unfold in three segments"], pronunciation: [{word: "comprises", stress: "kum-PRYE-ziz", ipa: "/kəmˈpraɪzɪz/"}], note: "Outlines structure" },
+            { id: 125, category: "Opening", informal: "I'll keep it simple", formal: ["I shall endeavor to maintain clarity", "I will strive for accessibility", "I aim to present this in clear terms"], pronunciation: [{word: "endeavor", stress: "en-DEV-er", ipa: "/ɛnˈdɛvər/"}], note: "Promises clarity" },
+
+            { id: 126, category: "Transition", informal: "Building on that", formal: ["Expanding upon that foundation", "Extending this line of reasoning", "Developing this concept further"], pronunciation: [{word: "extending", stress: "ik-STEN-ding", ipa: "/ɪkˈstɛndɪŋ/"}], note: "Continues previous point" },
+            { id: 127, category: "Transition", informal: "This connects to", formal: ["This correlates with", "This is intimately linked to", "There exists a nexus between this and"], pronunciation: [{word: "nexus", stress: "NEK-sus", ipa: "/ˈnɛksəs/"}], note: "Shows relationship" },
+            { id: 128, category: "Transition", informal: "Pay attention to this", formal: ["I would direct your attention to", "Please note particularly", "Of special significance is"], pronunciation: [{word: "significance", stress: "sig-NIF-ih-kuhns", ipa: "/sɪɡˈnɪfɪkəns/"}], note: "Emphasizes upcoming point" },
+            { id: 129, category: "Transition", informal: "To put it simply", formal: ["To express this more succinctly", "In more accessible terms", "Stated more plainly"], pronunciation: [{word: "succinctly", stress: "suk-SINGKT-lee", ipa: "/səkˈsɪŋktli/"}], note: "Introduces simpler explanation" },
+            { id: 130, category: "Transition", informal: "That's not all", formal: ["There are additional considerations", "Furthermore", "This is not exhaustive"], pronunciation: [{word: "exhaustive", stress: "ig-ZAW-stiv", ipa: "/ɪɡˈzɔːstɪv/"}], note: "Indicates more follows" },
+
+            { id: 131, category: "Evidence", informal: "Multiple studies confirm", formal: ["A convergence of research findings establishes", "Numerous investigations corroborate", "Replicated studies validate"], pronunciation: [{word: "convergence", stress: "kun-VUR-juhns", ipa: "/kənˈvɜːrdʒəns/"}], note: "Shows consensus" },
+            { id: 132, category: "Evidence", informal: "This is backed by science", formal: ["This is supported by rigorous scientific inquiry", "This aligns with established scientific principles", "This is validated through the scientific method"], pronunciation: [{word: "principles", stress: "PRIN-sih-puhlz", ipa: "/ˈprɪnsɪpəlz/"}], note: "Appeals to scientific authority" },
+            { id: 133, category: "Evidence", informal: "Case studies show", formal: ["Case study analysis reveals", "Examination of specific instances demonstrates", "Individual cases illustrate"], pronunciation: [{word: "instances", stress: "IN-stun-siz", ipa: "/ˈɪnstənsɪz/"}], note: "Introduces case-based evidence" },
+            { id: 134, category: "Evidence", informal: "The pattern is obvious", formal: ["The pattern is readily discernible", "A clear configuration emerges", "The structural regularity is evident"], pronunciation: [{word: "discernible", stress: "dih-SUR-nih-buhl", ipa: "/dɪˈsɜːrnɪbəl/"}], note: "Identifies obvious patterns" },
+            { id: 135, category: "Evidence", informal: "History proves", formal: ["Historical documentation substantiates", "Archival evidence confirms", "The historical record establishes"], pronunciation: [{word: "documentation", stress: "dok-yuh-men-TAY-shuhn", ipa: "/ˌdɒkjəmɛnˈteɪʃən/"}], note: "Cites historical evidence" },
+
+            { id: 136, category: "Argument", informal: "This supports my view", formal: ["This corroborates my position", "This buttresses my argument", "This lends credence to my thesis"], pronunciation: [{word: "buttresses", stress: "BUT-truh-siz", ipa: "/ˈbʌtrəsɪz/"}], note: "Claims support" },
+            { id: 137, category: "Argument", informal: "Worth noting", formal: ["It merits observation", "It bears mentioning", "It is salient to note"], pronunciation: [{word: "salient", stress: "SAY-lee-uhnt", ipa: "/ˈseɪliənt/"}], note: "Draws attention" },
+            { id: 138, category: "Argument", informal: "This fits with", formal: ["This is consonant with", "This aligns with", "This comports with"], pronunciation: [{word: "comports", stress: "kum-PORTS", ipa: "/kəmˈpɔːrts/"}], note: "Shows consistency" },
+            { id: 139, category: "Argument", informal: "Key insight", formal: ["The pivotal insight is", "The crucial observation is", "The seminal understanding is"], pronunciation: [{word: "pivotal", stress: "PIV-uh-tuhl", ipa: "/ˈpɪvətəl/"}], note: "Highlights central insight" },
+            { id: 140, category: "Argument", informal: "This idea comes from", formal: ["This concept derives from", "This notion emanates from", "The provenance of this idea is"], pronunciation: [{word: "provenance", stress: "PROV-uh-nuhns", ipa: "/ˈprɒvənəns/"}], note: "States source" },
+
+            { id: 141, category: "Engagement", informal: "You see what I mean", formal: ["The point becomes clear", "This illustrates my contention", "This exemplifies what I propose"], pronunciation: [{word: "exemplifies", stress: "ig-ZEM-plih-fyze", ipa: "/ɪɡˈzɛmplɪfaɪz/"}], note: "Confirms understanding" },
+            { id: 142, category: "Engagement", informal: "Think of it like", formal: ["Consider this analogy", "By way of illustration", "To draw a parallel"], pronunciation: [{word: "analogy", stress: "uh-NAL-uh-jee", ipa: "/əˈnælədʒi/"}], note: "Introduces analogy" },
+            { id: 143, category: "Engagement", informal: "Why should you care", formal: ["Why is this of significance to you", "The relevance to your work lies in", "This matters to you because"], pronunciation: [{word: "significance", stress: "sig-NIF-ih-kuhns", ipa: "/sɪɡˈnɪfɪkəns/"}], note: "Establishes relevance" },
+            { id: 144, category: "Engagement", informal: "Here's what's happening", formal: ["The situation is as follows", "The circumstances are such that", "What transpires is"], pronunciation: [{word: "transpires", stress: "tran-SPYERZ", ipa: "/trænˈspaɪərz/"}], note: "Explains situation" },
+            { id: 145, category: "Engagement", informal: "Watch what happens", formal: ["Observe what occurs when", "Note the result when", "Consider the outcome when"], pronunciation: [{word: "outcome", stress: "OUT-kum", ipa: "/ˈaʊtkʌm/"}], note: "Directs to demonstration" },
+
+            // Continuing to reach 200 cards
+            { id: 146, category: "Opening", informal: "This seems complicated but isn't", formal: ["While this may initially appear complex, the principles are straightforward", "Despite apparent complexity, the concepts are accessible", "The core ideas are readily comprehensible"], pronunciation: [{word: "comprehensible", stress: "kom-prih-HEN-sih-buhl", ipa: "/ˌkɒmprɪˈhɛnsɪbəl/"}], note: "Reassures about complexity" },
+            { id: 147, category: "Opening", informal: "I know you're busy", formal: ["I am cognizant of the demands upon your time", "I recognize the value of your time", "I appreciate that your time is precious"], pronunciation: [{word: "cognizant", stress: "KOG-nih-zuhnt", ipa: "/ˈkɒɡnɪzənt/"}], note: "Acknowledges time respectfully" },
+            { id: 148, category: "Opening", informal: "This will be useful", formal: ["This will prove beneficial to your work", "I believe you will find practical applications", "This has significant practical relevance"], pronunciation: [{word: "beneficial", stress: "ben-uh-FISH-uhl", ipa: "/ˌbɛnɪˈfɪʃəl/"}], note: "Emphasizes practical value" },
+            { id: 149, category: "Opening", informal: "Let me give the big picture", formal: ["Allow me to provide an overview", "I shall begin with a comprehensive perspective", "Let us establish the broader context"], pronunciation: [{word: "comprehensive", stress: "kom-prih-HEN-siv", ipa: "/ˌkɒmprɪˈhɛnsɪv/"}], note: "Introduces macro view" },
+            { id: 150, category: "Opening", informal: "This connects to others' work", formal: ["This aligns with existing scholarship", "This resonates with prior research", "This complements the work of other scholars"], pronunciation: [{word: "complements", stress: "KOM-pluh-ments", ipa: "/ˈkɒmplɪmənts/"}], note: "Positions within scholarship" },
+
+            { id: 151, category: "Transition", informal: "Look at it differently", formal: ["Let us examine this from an alternative angle", "Consider this through a different lens", "Approaching this from another perspective"], pronunciation: [{word: "perspective", stress: "per-SPEK-tiv", ipa: "/pərˈspɛktɪv/"}], note: "Offers new viewpoint" },
+            { id: 152, category: "Transition", informal: "This is key", formal: ["This is of paramount importance", "This represents a critical juncture", "This is the crux of the matter"], pronunciation: [{word: "paramount", stress: "PAIR-uh-mount", ipa: "/ˈpærəmaʊnt/"}], note: "Emphasizes central importance" },
+            { id: 153, category: "Transition", informal: "What I mean is", formal: ["To clarify my position", "My intended meaning is", "To elaborate on this point"], pronunciation: [{word: "clarify", stress: "KLAIR-ih-fy", ipa: "/ˈklærɪfaɪ/"}], note: "Introduces clarification" },
+            { id: 154, category: "Transition", informal: "Along those lines", formal: ["In a similar vein", "Consonant with this observation", "Following this same trajectory"], pronunciation: [{word: "trajectory", stress: "truh-JEK-tuh-ree", ipa: "/trəˈdʒɛktəri/"}], note: "Continues related thread" },
+            { id: 155, category: "Transition", informal: "Hold that thought", formal: ["I shall return to this point momentarily", "Let us note this for later consideration", "I will revisit this concept subsequently"], pronunciation: [{word: "subsequently", stress: "SUB-sih-kwent-lee", ipa: "/ˈsʌbsɪkwəntli/"}], note: "Defers topic for later" },
+
+            { id: 156, category: "Evidence", informal: "Every indicator points to", formal: ["All available metrics suggest", "Multiple indicators converge upon", "The aggregate evidence points toward"], pronunciation: [{word: "aggregate", stress: "AG-rih-git", ipa: "/ˈæɡrɪɡɪt/"}], note: "Shows multiple indicators" },
+            { id: 157, category: "Evidence", informal: "Consistent with", formal: ["This aligns with", "This accords with", "This is consonant with"], pronunciation: [{word: "consonant", stress: "KON-suh-nuhnt", ipa: "/ˈkɒnsənənt/"}], note: "Shows consistency" },
+            { id: 158, category: "Evidence", informal: "Our analysis reveals", formal: ["Our systematic analysis indicates", "Our examination discloses", "Our investigation has determined"], pronunciation: [{word: "discloses", stress: "dis-KLOH-ziz", ipa: "/dɪsˈkloʊzɪz/"}], note: "Presents analysis results" },
+            { id: 159, category: "Evidence", informal: "Observations confirm", formal: ["Empirical observations substantiate", "Direct observation validates", "Observable phenomena support"], pronunciation: [{word: "phenomena", stress: "fih-NOM-ih-nuh", ipa: "/fɪˈnɒmɪnə/"}], note: "Cites observational evidence" },
+            { id: 160, category: "Evidence", informal: "Comparing these", formal: ["Comparative analysis reveals", "Juxtaposition demonstrates", "Contrastive examination shows"], pronunciation: [{word: "juxtaposition", stress: "juk-stuh-puh-ZISH-uhn", ipa: "/ˌdʒʌkstəpəˈzɪʃən/"}], note: "Introduces comparative evidence" },
+
+            { id: 161, category: "Argument", informal: "I want to emphasize", formal: ["I wish to underscore", "I would like to accentuate", "I aim to foreground"], pronunciation: [{word: "accentuate", stress: "ak-SEN-choo-ayt", ipa: "/əkˈsɛntʃueɪt/"}], note: "Adds emphasis" },
+            { id: 162, category: "Argument", informal: "This has consequences", formal: ["This bears ramifications", "This entails significant implications", "This carries substantial consequences"], pronunciation: [{word: "ramifications", stress: "ram-ih-fih-KAY-shunz", ipa: "/ˌræmɪfɪˈkeɪʃənz/"}], note: "Discusses implications" },
+            { id: 163, category: "Argument", informal: "The takeaway is", formal: ["The salient conclusion is", "The essential takeaway is", "The key implication is"], pronunciation: [{word: "implication", stress: "im-plih-KAY-shuhn", ipa: "/ˌɪmplɪˈkeɪʃən/"}], note: "States main conclusion" },
+            { id: 164, category: "Argument", informal: "Put simply", formal: ["Stated succinctly", "In more accessible terms", "To express this concisely"], pronunciation: [{word: "succinctly", stress: "suk-SINGKT-lee", ipa: "/səkˈsɪŋktli/"}], note: "Introduces simplified version" },
+            { id: 165, category: "Argument", informal: "This changes everything", formal: ["This fundamentally alters the paradigm", "This represents a significant shift", "This constitutes a transformative development"], pronunciation: [{word: "paradigm", stress: "PAIR-uh-dym", ipa: "/ˈpærədaɪm/"}], note: "Emphasizes major impact" },
+
+            { id: 166, category: "Engagement", informal: "We've all been there", formal: ["This is a universal experience", "This is commonly encountered", "Many have faced similar circumstances"], pronunciation: [{word: "universal", stress: "yoo-nih-VUR-suhl", ipa: "/ˌjuːnɪˈvɜːrsəl/"}], note: "Builds shared understanding" },
+            { id: 167, category: "Engagement", informal: "Picture this scenario", formal: ["Envisage the following scenario", "Consider this hypothetical situation", "Imagine the following circumstance"], pronunciation: [{word: "envisage", stress: "en-VIZ-ij", ipa: "/ɛnˈvɪzɪdʒ/"}], note: "Introduces scenario" },
+            { id: 168, category: "Engagement", informal: "You're probably asking", formal: ["You are likely wondering", "A natural question arises", "One might reasonably inquire"], pronunciation: [{word: "inquire", stress: "in-KWYE-er", ipa: "/ɪnˈkwaɪər/"}], note: "Anticipates questions" },
+            { id: 169, category: "Engagement", informal: "Let me show you", formal: ["Allow me to demonstrate", "Permit me to illustrate", "I shall exhibit"], pronunciation: [{word: "demonstrate", stress: "DEM-uhn-strayt", ipa: "/ˈdɛmənstreɪt/"}], note: "Introduces demonstration" },
+            { id: 170, category: "Engagement", informal: "Think it through", formal: ["Consider this carefully", "Examine this thoroughly", "Deliberate upon this matter"], pronunciation: [{word: "deliberate", stress: "dih-LIB-uh-rayt", ipa: "/dɪˈlɪbəreɪt/"}], note: "Encourages careful thought" },
+
+            // Final 30 cards to reach 200
+            { id: 171, category: "Opening", informal: "I'll make three points", formal: ["I shall advance three primary arguments", "My presentation centers on three key propositions", "Three principal contentions will structure this talk"], pronunciation: [{word: "contentions", stress: "kun-TEN-shunz", ipa: "/kənˈtɛnʃənz/"}], note: "Previews argument structure" },
+            { id: 172, category: "Opening", informal: "By the end you'll understand", formal: ["Upon conclusion, you will have gained comprehension of", "By the end you will appreciate", "This will enable you to grasp"], pronunciation: [{word: "appreciate", stress: "uh-PREE-shee-ayt", ipa: "/əˈpriːʃieɪt/"}], note: "States learning outcome" },
+            { id: 173, category: "Opening", informal: "I've prepared slides", formal: ["I have prepared visual materials", "Supplementary slides will accompany this", "Visual aids have been developed"], pronunciation: [{word: "supplementary", stress: "sup-luh-MEN-tuh-ree", ipa: "/ˌsʌpləˈmɛntəri/"}], note: "Introduces visuals" },
+            { id: 174, category: "Opening", informal: "This is cutting-edge", formal: ["This represents the forefront of current research", "This embodies state-of-the-art developments", "This constitutes the leading edge"], pronunciation: [{word: "embodies", stress: "em-BOD-eez", ipa: "/ɛmˈbɒdiz/"}], note: "Emphasizes innovation" },
+            { id: 175, category: "Opening", informal: "People often get this wrong", formal: ["This is commonly misunderstood", "Misconceptions frequently arise regarding", "This aspect is often misconstrued"], pronunciation: [{word: "misconstrued", stress: "mis-kun-STROOD", ipa: "/ˌmɪskənˈstruːd/"}], note: "Identifies common errors" },
+
+            { id: 176, category: "Transition", informal: "Coming back to my point", formal: ["Returning to my principal argument", "To resume my primary thesis", "Circling back to the central contention"], pronunciation: [{word: "principal", stress: "PRIN-sih-puhl", ipa: "/ˈprɪnsɪpəl/"}], note: "Refocuses on main argument" },
+            { id: 177, category: "Transition", informal: "Let me be clear", formal: ["To state this unequivocally", "For the avoidance of ambiguity", "Let me articulate this precisely"], pronunciation: [{word: "unequivocally", stress: "un-ih-KWIV-uh-kuh-lee", ipa: "/ˌʌnɪˈkwɪvəkəli/"}], note: "Emphasizes clarity" },
+            { id: 178, category: "Transition", informal: "Time to wrap up this section", formal: ["Let us conclude this segment", "I shall now summarize this section", "This brings us to the end of this portion"], pronunciation: [{word: "conclude", stress: "kun-KLOOD", ipa: "/kənˈkluːd/"}], note: "Signals section ending" },
+            { id: 179, category: "Transition", informal: "Now that we've covered that", formal: ["Having addressed this matter", "With that foundation established", "Now that we have examined this aspect"], pronunciation: [{word: "established", stress: "ih-STAB-lisht", ipa: "/ɪˈstæblɪʃt/"}], note: "Acknowledges completion" },
+            { id: 180, category: "Transition", informal: "This all ties together", formal: ["These elements cohere into a unified whole", "This demonstrates the interconnectedness of", "These components are mutually reinforcing"], pronunciation: [{word: "cohere", stress: "koh-HEER", ipa: "/koʊˈhɪər/"}], note: "Shows integration" },
+
+            { id: 181, category: "Evidence", informal: "This is proven by", formal: ["This is substantiated through", "This is validated by means of", "Evidentiary support derives from"], pronunciation: [{word: "evidentiary", stress: "ev-ih-DEN-shuh-ree", ipa: "/ˌɛvɪˈdɛnʃəri/"}], note: "States basis of proof" },
+            { id: 182, category: "Evidence", informal: "According to numbers", formal: ["The quantitative data indicate", "Numerical analysis suggests", "Statistical evidence shows"], pronunciation: [{word: "quantitative", stress: "KWON-tih-tay-tiv", ipa: "/ˈkwɒntɪteɪtɪv/"}], note: "References numerical evidence" },
+            { id: 183, category: "Evidence", informal: "Real examples include", formal: ["Concrete instantiations include", "Practical exemplars comprise", "Empirical instances encompass"], pronunciation: [{word: "instantiations", stress: "in-stan-shee-AY-shunz", ipa: "/ˌɪnstænʃiˈeɪʃənz/"}], note: "Introduces real cases" },
+            { id: 184, category: "Evidence", informal: "Figures speak for themselves", formal: ["The data are self-evident", "The metrics are self-explanatory", "The quantitative results are perspicuous"], pronunciation: [{word: "perspicuous", stress: "per-SPIK-yoo-uhs", ipa: "/pərˈspɪkjuəs/"}], note: "Emphasizes clear evidence" },
+            { id: 185, category: "Evidence", informal: "Can be verified", formal: ["This is subject to verification", "This admits of corroboration", "This is empirically verifiable"], pronunciation: [{word: "verification", stress: "ver-ih-fih-KAY-shuhn", ipa: "/ˌvɛrɪfɪˈkeɪʃən/"}], note: "Claims verifiability" },
+
+            { id: 186, category: "Argument", informal: "Doesn't work because", formal: ["This is untenable due to", "This approach is problematic owing to", "This is unsustainable because"], pronunciation: [{word: "untenable", stress: "un-TEN-uh-buhl", ipa: "/ʌnˈtɛnəbəl/"}], note: "Critiques approach" },
+            { id: 187, category: "Argument", informal: "Better approach", formal: ["A more viable approach would entail", "An optimal strategy would involve", "A preferable methodology would be"], pronunciation: [{word: "viable", stress: "VYE-uh-buhl", ipa: "/ˈvaɪəbəl/"}], note: "Proposes alternative" },
+            { id: 188, category: "Argument", informal: "This builds on", formal: ["This extends", "This augments", "This elaborates upon"], pronunciation: [{word: "augments", stress: "awg-MENTS", ipa: "/ɔːɡˈmɛnts/"}], note: "Shows development" },
+            { id: 189, category: "Argument", informal: "Problem with this", formal: ["The deficiency in this approach is", "The limitation of this perspective is", "The shortcoming of this view is"], pronunciation: [{word: "deficiency", stress: "dih-FISH-uhn-see", ipa: "/dɪˈfɪʃənsi/"}], note: "Identifies problem" },
+            { id: 190, category: "Argument", informal: "Need to rethink", formal: ["We must reconceptualize", "A fundamental reconsideration is required", "We need to reframe"], pronunciation: [{word: "reconceptualize", stress: "ree-kun-SEP-choo-uh-lyz", ipa: "/ˌriːkənˈsɛptʃuəlaɪz/"}], note: "Calls for new thinking" },
+
+            { id: 191, category: "Engagement", informal: "Here's the challenge", formal: ["The challenge we face is", "The difficulty that arises is", "The complication that emerges is"], pronunciation: [{word: "complication", stress: "kom-plih-KAY-shuhn", ipa: "/ˌkɒmplɪˈkeɪʃən/"}], note: "Introduces challenge" },
+            { id: 192, category: "Engagement", informal: "You know this feeling", formal: ["You are familiar with this phenomenon", "This resonates with common experience", "This is a recognizable sentiment"], pronunciation: [{word: "phenomenon", stress: "fih-NOM-ih-non", ipa: "/fɪˈnɒmɪnɒn/"}], note: "Connects to feeling" },
+            { id: 193, category: "Engagement", informal: "Pay close attention", formal: ["Direct your attention carefully to", "Observe with particular care", "Note with precision"], pronunciation: [{word: "precision", stress: "prih-SIZH-uhn", ipa: "/prɪˈsɪʒən/"}], note: "Requests careful attention" },
+            { id: 194, category: "Engagement", informal: "This hits home", formal: ["This has direct relevance", "This resonates personally", "This strikes a chord"], pronunciation: [{word: "relevance", stress: "REL-uh-vuhns", ipa: "/ˈrɛləvəns/"}], note: "Emphasizes personal connection" },
+            { id: 195, category: "Engagement", informal: "Keep this in mind", formal: ["Bear this in mind", "Retain this consideration", "Keep this at the forefront"], pronunciation: [{word: "forefront", stress: "FOR-frunt", ipa: "/ˈfɔːrfrʌnt/"}], note: "Emphasizes retention" },
+
+            // Final 5 cards
+            { id: 196, category: "Opening", informal: "Let me tell a story", formal: ["Allow me to provide an illustrative narrative", "I shall begin with an anecdote", "Permit me to offer a relevant example"], pronunciation: [{word: "anecdote", stress: "AN-ik-doht", ipa: "/ˈænɪkdoʊt/"}], note: "Introduces narrative" },
+            { id: 197, category: "Opening", informal: "This is a hot topic", formal: ["This is a subject of considerable contemporary interest", "This topic is receiving substantial attention", "This represents a pressing area of inquiry"], pronunciation: [{word: "contemporary", stress: "kun-TEM-puh-rer-ee", ipa: "/kənˈtɛmpərɛri/"}], note: "Highlights timeliness" },
+            { id: 198, category: "Opening", informal: "I'm going to prove something", formal: ["I shall demonstrate conclusively", "I intend to establish through evidence", "This will substantiate the claim that"], pronunciation: [{word: "substantiate", stress: "sub-STAN-shee-ayt", ipa: "/səbˈstænʃieɪt/"}], note: "States thesis confidently" },
+            { id: 199, category: "Argument", informal: "Based on the idea", formal: ["This rests on the premise that", "This is predicated on the assumption that", "The underlying supposition is"], pronunciation: [{word: "premise", stress: "PREM-is", ipa: "/ˈprɛmɪs/"}], note: "States assumption" },
+            { id: 200, category: "Argument", informal: "Opens up possibilities", formal: ["This engenders new possibilities", "This creates avenues for", "This affords opportunities for"], pronunciation: [{word: "affords", stress: "uh-FORDZ", ipa: "/əˈfɔːrdz/"}], note: "Discusses potential outcomes" }
+        ];
+
+        // State management
+        let currentCardData = null;
+        let cardProgress = JSON.parse(localStorage.getItem('cardProgress') || '{}');
+        let cardsToday = parseInt(localStorage.getItem('cardsToday') || '0');
+        let lastResetDate = localStorage.getItem('lastResetDate') || new Date().toDateString();
+
+        const DAILY_TOTAL = 35;
+
+        // Check if we need to reset daily count
+        function checkDailyReset() {
+            const today = new Date().toDateString();
+            if (today !== lastResetDate) {
+                cardsToday = 0;
+                lastResetDate = today;
+                localStorage.setItem('lastResetDate', lastResetDate);
+                localStorage.setItem('cardsToday', '0');
+            }
+        }
+
+        // SM-2 Algorithm
+        function calculateNextReview(card, quality) {
+            let newEaseFactor = card.easeFactor || 2.5;
+            let newInterval = card.interval || 1;
+            let newRepetitions = card.repetitions || 0;
+
+            if (quality >= 3) {
+                if (newRepetitions === 0) {
+                    newInterval = 1;
+                } else if (newRepetitions === 1) {
+                    newInterval = 6;
+                } else {
+                    newInterval = Math.round(newInterval * newEaseFactor);
+                }
+                newRepetitions += 1;
+            } else {
+                newRepetitions = 0;
+                newInterval = 1;
+            }
+
+            newEaseFactor = newEaseFactor + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02));
+            if (newEaseFactor < 1.3) newEaseFactor = 1.3;
+
+            return {
+                easeFactor: newEaseFactor,
+                interval: newInterval,
+                repetitions: newRepetitions,
+                nextReview: Date.now() + (newInterval * 24 * 60 * 60 * 1000)
+            };
+        }
+
+        // Get next card to study
+        function getNextCard() {
+            if (cardsToday >= DAILY_TOTAL) {
+                return null;
+            }
+
+            const now = Date.now();
+            const reviewCards = cardDatabase
+                .filter(card => cardProgress[card.id] && cardProgress[card.id].nextReview <= now)
+                .sort((a, b) => (cardProgress[a.id]?.nextReview || 0) - (cardProgress[b.id]?.nextReview || 0));
+
+            if (reviewCards.length > 0) {
+                return reviewCards[0];
+            }
+
+            const newCards = cardDatabase.filter(card => !cardProgress[card.id]);
+            if (newCards.length > 0) {
+                return newCards[0];
+            }
+
+            return null;
+        }
+
+        // Text to speech
+        function speakText(text, rate = 0.9) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = rate;
+            utterance.lang = 'en-US';
+            speechSynthesis.speak(utterance);
+        }
+
+        // Show answer
+        function showAnswer() {
+            document.getElementById('showAnswerBtn').classList.add('hidden');
+            document.getElementById('answerContent').classList.remove('hidden');
+            document.getElementById('answerContent').classList.add('fade-in');
+
+            // Populate formal alternatives
+            const formalList = document.getElementById('formalList');
+            formalList.innerHTML = currentCardData.formal
+                .map(alt => `<div class="formal-item">${alt}</div>`)
+                .join('');
+
+            // Populate pronunciation if exists
+            if (currentCardData.pronunciation && currentCardData.pronunciation.length > 0) {
+                document.getElementById('pronunciationBox').classList.remove('hidden');
+                const pronList = document.getElementById('pronunciationList');
+                pronList.innerHTML = currentCardData.pronunciation.map(p => `
+                    <div class="pronunciation-item">
+                        <span class="word">${p.word}:</span>
+                        <span class="stress">${p.stress}</span>
+                        <span class="ipa">${p.ipa}</span>
+                        <button onclick="speakText('${p.word}', 0.7)">🔊</button>
+                    </div>
+                `).join('');
+            }
+
+            // Populate usage note
+            document.getElementById('usageNote').textContent = currentCardData.note;
+        }
+
+        // Rate card
+        function rateCard(quality) {
+            if (!currentCardData) return;
+
+            const currentProgress = cardProgress[currentCardData.id] || {
+                easeFactor: 2.5,
+                interval: 1,
+                repetitions: 0,
+                nextReview: Date.now()
+            };
+
+            const newProgress = calculateNextReview(currentProgress, quality);
+            cardProgress[currentCardData.id] = newProgress;
+            localStorage.setItem('cardProgress', JSON.stringify(cardProgress));
+
+            cardsToday++;
+            localStorage.setItem('cardsToday', cardsToday.toString());
+
+            updateStats();
+            loadNextCard();
+        }
+
+        // Load next card
+        function loadNextCard() {
+            checkDailyReset();
+
+            if (cardsToday >= DAILY_TOTAL) {
+                showCompletionScreen();
+                return;
+            }
+
+            currentCardData = getNextCard();
+
+            if (!currentCardData) {
+                showCompletionScreen();
+                return;
+            }
+
+            // Update UI
+            document.getElementById('categoryBadge').textContent = currentCardData.category;
+            document.getElementById('informalText').textContent = currentCardData.informal;
+            document.getElementById('showAnswerBtn').classList.remove('hidden');
+            document.getElementById('answerContent').classList.add('hidden');
+            document.getElementById('pronunciationBox').classList.add('hidden');
+            document.getElementById('todayCount').textContent = cardsToday;
+
+            // Show main card, hide completion
+            document.getElementById('mainCard').classList.remove('hidden');
+            document.getElementById('completionScreen').classList.add('hidden');
+        }
+
+        // Show completion screen
+        function showCompletionScreen() {
+            document.getElementById('mainCard').classList.add('hidden');
+            document.getElementById('completionScreen').classList.remove('hidden');
+
+            const stats = calculateStats();
+            document.getElementById('completionLearned').textContent = stats.learned;
+            document.getElementById('completionMastered').textContent = stats.mastered;
+        }
+
+        // Calculate statistics
+        function calculateStats() {
+            const learned = Object.keys(cardProgress).length;
+            const mastered = Object.values(cardProgress).filter(p => p.repetitions >= 3).length;
+            return { learned, mastered };
+        }
+
+        // Update statistics display
+        function updateStats() {
+            const stats = calculateStats();
+            document.getElementById('statLearned').textContent = stats.learned;
+            document.getElementById('statMastered').textContent = stats.mastered;
+            document.getElementById('todayCount').textContent = cardsToday;
+        }
+
+        // Initialize app
+        function init() {
+            checkDailyReset();
+            updateStats();
+            loadNextCard();
+        }
+
+        // Start the app when page loads
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
